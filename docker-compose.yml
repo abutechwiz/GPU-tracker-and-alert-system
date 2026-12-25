@@ -1,11 +1,29 @@
 services:
   redis:
     image: redis:7-alpine
+    restart: unless-stopped
     ports:
-      - '6379:6379'
+      - '127.0.0.1:6379:6379'
     volumes:
       - redis-data:/data
     command: ['redis-server', '--appendonly', 'yes']
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - redis
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: '3000'
+      REDIS_HOST: redis
+      REDIS_PORT: '6379'
+    ports:
+      - '127.0.0.1:3000:3000'
+    volumes:
+      - ./config:/app/config:ro
 
 volumes:
   redis-data:
