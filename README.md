@@ -103,6 +103,16 @@ $ cp config/trackers.example.json config/trackers.json  # then edit it
 - `selectors` (optional) are only needed when a retailer doesn't publish structured data. Selectors take precedence over everything else. If a page can't be parsed, the parser worker logs a warning suggesting you add them.
 - Set `"enabled": false` to pause a tracker.
 
+To test a product page before adding it (no Redis needed):
+
+```bash
+$ npm run check-url -- https://shop.example/product/rtx-4090
+# optional selectors, as JSON
+$ npm run check-url -- <url> '{"price":".price","availability":".stock"}'
+```
+
+It prints the parsed title, price, currency and availability, and exits non-zero if neither price nor availability was found.
+
 ### Environment variables
 
 `.env` is loaded automatically if present. See [.env.example](.env.example).
@@ -133,6 +143,15 @@ $ npm run start:dev
 # production mode
 $ npm run build && npm run start:prod
 ```
+
+## Run with Docker
+
+```bash
+$ cp config/trackers.example.json config/trackers.json  # then edit it
+$ docker compose up -d --build
+```
+
+This starts Redis and the app. Settings are read from `.env` if it exists, `config/` is mounted read-only, and the API is published on `127.0.0.1:3000` only, because it has no authentication.
 
 ## API
 
