@@ -81,7 +81,7 @@ $ cp config/trackers.example.json config/trackers.json  # then edit it
       "targetPrice": 160000,
       "enabled": true,
       "retailers": [
-        { "name": "MDComputers", "url": "https://mdcomputers.in/product/..." },
+        { "name": "EliteHubs", "url": "https://elitehubs.com/products/..." },
         {
           "name": "PrimeABGB",
           "url": "https://www.primeabgb.com/online-price-reviews-india/...",
@@ -110,6 +110,8 @@ $ npm run check-url -- https://shop.example/product/rtx-4090
 # optional selectors, as JSON
 $ npm run check-url -- <url> '{"price":".price","availability":".stock"}'
 ```
+
+Verified retailers: EliteHubs and PrimeABGB parse without custom selectors. MDComputers is behind Cloudflare, which rejects the app's requests with HTTP 403, so it can't be tracked. `HTTPS_PROXY` / `NO_PROXY` are honoured.
 
 It prints the parsed title, price, currency and availability, and exits non-zero if neither price nor availability was found.
 
@@ -166,7 +168,7 @@ This starts Redis and the app. Settings are read from `.env` if it exists, `conf
 
 ```bash
 curl -X POST localhost:3000/poll -H 'content-type: application/json' \
-  -d '{"gpuModel":"RTX 4090","retailers":[{"name":"MDComputers","url":"https://mdcomputers.in/product/..."}]}'
+  -d '{"gpuModel":"RTX 4090","retailers":[{"name":"EliteHubs","url":"https://elitehubs.com/products/..."}]}'
 ```
 
 ## Tests and linting
